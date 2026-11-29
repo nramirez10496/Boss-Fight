@@ -8,8 +8,12 @@ namespace NatalieRoman
         [SerializeField] Transform player;//player ref 
         [SerializeField] NavMeshAgent agent;//annihilator nav agent  ref
         [SerializeField] AnnihilatorController controller;
-        [SerializeField] MeleeState meleeState;
-        [SerializeField] float meleeRange = 3f;
+        [SerializeField] MeleeState meleeState;//melee state 
+        [SerializeField] float meleeRange = 3f;//dist for melee attak
+        [SerializeField] RangedState rangedState;//ranged state
+        [SerializeField] float rangedRange = 10f;//dist boss can shoot
+        [SerializeField] float rangedCooldown = 4f; //cooldown dor  ranged attack
+        float nextRangedAttackTime; //when next ranged attack allowed
 
         public override void EnterState()
         {
@@ -32,13 +36,21 @@ namespace NatalieRoman
 
             float distance = Vector3.Distance(transform.position,player.position);//check dist between player and annihilator
 
-            //if player is close enough attack 
+            //if player is close enough melee attack 
             if (distance <= meleeRange)
             {
-                controller.ChangeState(meleeState);
+                controller.ChangeState(meleeState);//melee attack
                 return;
             }
-            
+
+            //if player is far enough range attack  + cooldown done 
+            if (distance >= rangedRange && Time.time >= nextRangedAttackTime)
+            {
+                nextRangedAttackTime = Time.time + rangedCooldown;//allowed attack time 
+                controller.ChangeState(rangedState);//ranged attack 
+                return;
+            }
+
             agent.SetDestination(player.position);//update dest with current position 
         }
 
