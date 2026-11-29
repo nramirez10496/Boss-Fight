@@ -680,6 +680,37 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 676161115664978796, guid: 0ca589b17b2fa29408d099352b8407c0, type: 3}
   m_PrefabInstance: {fileID: 3964861594565656507}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &565628748
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 565628749}
+  m_Layer: 7
+  m_Name: StompSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &565628749
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565628748}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1623303557}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &613445551
 GameObject:
   m_ObjectHideFlags: 0
@@ -1103,7 +1134,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 823968227}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
   m_Name: 
@@ -1966,6 +1997,8 @@ GameObject:
   - component: {fileID: 1623303560}
   - component: {fileID: 1623303559}
   - component: {fileID: 1623303562}
+  - component: {fileID: 1623303566}
+  - component: {fileID: 1623303567}
   - component: {fileID: 1623303563}
   - component: {fileID: 1623303564}
   - component: {fileID: 1623303565}
@@ -1986,10 +2019,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.3, y: 0, z: -9.45}
-  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1984511276}
+  - {fileID: 565628749}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1623303559
@@ -2009,6 +2043,10 @@ MonoBehaviour:
   controller: {fileID: 1623303560}
   meleeState: {fileID: 1623303562}
   meleeRange: 2.5
+  rangedState: {fileID: 1623303566}
+  rangedRange: 10
+  rangedCooldown: 4
+  stompState: {fileID: 1623303567}
 --- !u!114 &1623303560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2182,6 +2220,45 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1623303566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623303556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ead4a719b0e1c2459ed64909edeb9b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  agent: {fileID: 1623303561}
+  animator: {fileID: 1984511277}
+  controller: {fileID: 1623303560}
+  chaseState: {fileID: 1623303559}
+  attackDuration: 2.16
+  rangedTrigger: Ranged
+--- !u!114 &1623303567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623303556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca2ade950e9a9ee41a82eed95c01e69d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  agent: {fileID: 1623303561}
+  animator: {fileID: 1984511277}
+  controller: {fileID: 1623303560}
+  chaseState: {fileID: 1623303559}
+  attackDuration: 3.3
+  stompTrigger: Stomp
+  jumpHeight: 3
+  jumpDuration: 0.867
+  jumpStartDelay: 1.35
 --- !u!1 &1710097749
 GameObject:
   m_ObjectHideFlags: 0
@@ -3115,6 +3192,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c0fbd01b03c47f34ba4e6fc4884abf2b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1984511279}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c0fbd01b03c47f34ba4e6fc4884abf2b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1984511280}
   m_SourcePrefab: {fileID: 100100000, guid: c0fbd01b03c47f34ba4e6fc4884abf2b, type: 3}
 --- !u!4 &1984511276 stripped
 Transform:
@@ -3155,6 +3235,20 @@ MonoBehaviour:
   muzzle: {fileID: 1401834907}
   player: {fileID: 1588902183}
   rotationDuration: 0.3
+--- !u!114 &1984511280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200014344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6ab560fae6a67449b28037eb53fad4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shockwavePrefab: {fileID: 3597069692828686541, guid: b5c55b41a04b1c2468fda082a3c84f1e, type: 3}
+  spawnPoint: {fileID: 565628749}
 --- !u!1 &2062980623
 GameObject:
   m_ObjectHideFlags: 0

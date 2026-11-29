@@ -14,6 +14,10 @@ namespace NatalieRoman
         [SerializeField] float rangedRange = 10f;//dist boss can shoot
         [SerializeField] float rangedCooldown = 4f; //cooldown dor  ranged attack
         float nextRangedAttackTime; //when next ranged attack allowed
+        [SerializeField] AOEState stompState;//stomp state
+        [SerializeField] float stompRange = 8f;//max dist to stomp
+        [SerializeField] float stompCooldown = 8f;//cooldown avoid back to back attack 
+        float nextStompAttackTime;//next stomp allowed 
 
         public override void EnterState()
         {
@@ -40,6 +44,14 @@ namespace NatalieRoman
             if (distance <= meleeRange)
             {
                 controller.ChangeState(meleeState);//melee attack
+                return;
+            }
+
+            //if player is in stomp range attack + cooldown
+            if (distance <= stompRange && Time.time >= nextStompAttackTime)
+            {
+                nextStompAttackTime = Time.time + stompCooldown;//allowed attack time
+                controller.ChangeState(stompState);//stomp attack
                 return;
             }
 
