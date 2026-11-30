@@ -18,6 +18,7 @@ namespace NatalieRoman
         [SerializeField] float stompRange = 8f;//max dist to stomp
         [SerializeField] float stompCooldown = 8f;//cooldown avoid back to back attack 
         float nextStompAttackTime;//next stomp allowed 
+        [SerializeField] UltimateState ultimateState;//energy blast state
 
         public override void EnterState()
         {
