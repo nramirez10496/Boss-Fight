@@ -4907,7 +4907,7 @@ MonoBehaviour:
   expansionSpeed: 5
   maxRadius: 7.5
   damageAmount: 3
-  knockbackForce: 7
+  knockbackForce: 8
   playerLayer:
     serializedVersion: 2
     m_Bits: 64

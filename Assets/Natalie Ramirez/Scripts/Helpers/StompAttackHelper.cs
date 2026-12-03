@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace NatalieRoman
 {
@@ -9,10 +10,18 @@ namespace NatalieRoman
 
         public void CreateShockwave()
         {
-            GameObject shockwave = Instantiate(shockwavePrefab,spawnPoint.position,Quaternion.identity);//spawn shockwave at feet pos 
-            ParticleSystem particles = shockwave.GetComponent<ParticleSystem>();//start particle 
+            Vector3 spawnPosition = spawnPoint.position;//position of spawn pt 
 
-            //if not missing play 
+            // find nav mesh pos under boss feet 
+            if (NavMesh.SamplePosition(spawnPoint.position, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+            {
+                spawnPosition = hit.position;//use as wave pos
+            }
+
+            GameObject shockwave = Instantiate(shockwavePrefab,spawnPosition + Vector3.up * 0.05f,Quaternion.identity);//spawn wave on ground
+            ParticleSystem particles = shockwave.GetComponent<ParticleSystem>();//start particle
+
+            //if not missing play
             if (particles != null)
             {
                 particles.Play();

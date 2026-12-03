@@ -23,8 +23,7 @@ namespace NatalieRoman
 
         public void StartBeam()
         {
-            Vector3 direction = player.position - spawnPoint.position;//calc dir to player
-            currentDirection = direction.normalized;
+            currentDirection = annihilatorRoot.forward.normalized;//beam in facing dir
             lineRenderer.enabled = true;//enabled
         }
 

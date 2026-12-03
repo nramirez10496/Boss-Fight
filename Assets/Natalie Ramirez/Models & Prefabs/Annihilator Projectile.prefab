@@ -135,7 +135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 20
   damageAmount: 1
-  knockbackForce: 5
+  knockbackForce: 7
   lifetime: 5
 --- !u!135 &6780699045635556003
 SphereCollider:
