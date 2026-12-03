@@ -8,6 +8,8 @@ namespace NatalieRoman
         [SerializeField] Transform muzzle;//gun muzzle
         [SerializeField] Transform player; //player target
         [SerializeField] float rotationDuration = 0.3f;//time to turn
+        [SerializeField] AudioSource audioSource; //sound player
+        [SerializeField] AudioClip firingSound; //gun audio
         bool isRotating;
 
         public void FireProjectile()
@@ -23,6 +25,7 @@ namespace NatalieRoman
             direction.Normalize();
             Quaternion rotation = Quaternion.LookRotation(direction);//projectile face playefr 
             Instantiate(projectilePrefab,muzzle.position,rotation); // spawn bullet at gun muzzle
+            audioSource.PlayOneShot(firingSound, 10f);//play gun audio
         }
         public void AlignMuzzle()
         {

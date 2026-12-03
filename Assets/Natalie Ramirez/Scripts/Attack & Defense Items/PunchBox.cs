@@ -9,7 +9,8 @@ namespace NatalieRoman
         [SerializeField] Collider punchBox;//punch collider ref
         [SerializeField] int damageAmount = 10;//damage per punch
         [SerializeField] float knockbackForce = 5f;// strength
-
+        [SerializeField] AudioSource audioSource; //sound player
+        [SerializeField] AudioClip punchImpactSound; //punch audio
         HashSet<Damageable> hitTargets = new HashSet<Damageable>();
 
         void Start()
@@ -53,6 +54,8 @@ namespace NatalieRoman
             if (target.Hit(damage))
             {
                 hitTargets.Add(target);
+                audioSource.PlayOneShot(punchImpactSound, 8f);//play punch audio
+
             }
         }
     }

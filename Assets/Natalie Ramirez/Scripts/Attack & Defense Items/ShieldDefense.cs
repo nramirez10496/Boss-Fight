@@ -14,7 +14,8 @@ namespace NatalieRoman
         int hitsReceived;//num hits within window
         float hitWindowTimer;//timeleft for hits to count
         float shieldTimer;//time shield remains active
-
+        [SerializeField] AudioSource audioSource; //sound player
+        [SerializeField] AudioClip shieldSound; // shield audio
         public bool IsShieldActive { get; private set; }//check shield activation
 
         void Update()
@@ -61,6 +62,7 @@ namespace NatalieRoman
             shieldTimer = shieldDuration;//set shield duration
             nextShieldAvailableTime = Time.time + shieldCooldown;//calc when shield will be available again
             shieldBubble.SetActive(true);//shield visual
+            audioSource.PlayOneShot(shieldSound,15f);//play shield audio
         }
 
         public void RegisterHit(Damage damage)

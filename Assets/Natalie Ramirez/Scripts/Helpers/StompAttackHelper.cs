@@ -7,6 +7,8 @@ namespace NatalieRoman
     {
         [SerializeField] GameObject shockwavePrefab;//particles prefab
         [SerializeField] Transform spawnPoint;//whockwave pt at feet 
+        [SerializeField] AudioSource audioSource; // sound player
+        [SerializeField] AudioClip stompSound; //stomp audio
 
         public void CreateShockwave()
         {
@@ -25,6 +27,7 @@ namespace NatalieRoman
             if (particles != null)
             {
                 particles.Play();
+                audioSource.PlayOneShot(stompSound, 15f);//play stomp audio
             }
         }
     }
